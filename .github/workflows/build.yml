@@ -23,7 +23,3 @@ jobs:
         run: nuget restore CounterBenchmark.sln
       - name: Build
         run: msbuild CounterBenchmark.sln /p:Configuration=Release /m /v:minimal
-      - name: TEMP print assembly versions
-        shell: pwsh
-        run: |
-          foreach ($n in 'Microsoft.Owin','Microsoft.Owin.Security','Microsoft.Owin.Security.Cookies','Microsoft.Owin.Security.OAuth','Microsoft.Owin.Security.Facebook','Newtonsoft.Json','Microsoft.AspNet.Identity.Owin') { Get-ChildItem packages -Recurse -Filter "$n.dll" | Where-Object { $_.FullName -match 'lib\\net45\\' } | ForEach-Object { '{0} {1} {2}' -f $n, [Reflection.AssemblyName]::GetAssemblyName($_.FullName).Version, $_.FullName } }
